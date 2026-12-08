@@ -185,7 +185,8 @@ class LocationPage(Page):
     def is_open(self):
         now = datetime.now()
         current_time = now.time()
-        current_day = now.strftime('%a').upper()
+        # DAY_CHOICES의 값(MON · TUES · WED · THUR …)으로 맞춘다. %a는 TUE · THU라 어긋난다
+        current_day = DAY_CHOICES[now.weekday()][0]
         try:
             self.operating_hours.get(
                 day=current_day,
