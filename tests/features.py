@@ -242,7 +242,10 @@ def api_documents(client):
 
 
 def data_counts(client):
-    from wagtail.core.models import Page
+    try:
+        from wagtail.models import Page
+    except ImportError:  # Wagtail < 3
+        from wagtail.core.models import Page
     from wagtail.images.models import Image
     return {
         'pages': Page.objects.count(),
